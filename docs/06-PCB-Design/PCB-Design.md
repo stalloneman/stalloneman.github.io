@@ -16,6 +16,36 @@ Front copper is red. Back copper is blue. Both images are the exported top and b
 
 **Figure 2:** Back (bottom) copper of the hub PCB.
 
+## Fabricated board
+
+These are the bare boards, before parts were soldered.
+
+![Bare hub PCB, front](PCB-Bare-Front.jpg)
+
+**Figure 3:** Bare hub PCB, front. The silkscreen places the Curiosity Nano, the display connector, the three UART sockets, and the regulators.
+
+![Bare hub PCB, back](PCB-Bare-Back.jpg)
+
+**Figure 4:** Bare hub PCB, back.
+
+![Display connector on the bare board](PCB-Bare-ZIF.jpg)
+
+**Figure 5:** The ER-CON30HT-1 at U1 on the bare board.
+
+## Assembled board
+
+![Assembled hub PCB](PCB-Assembled.jpg)
+
+**Figure 6:** Finished hub, after soldering. The Curiosity Nano, the OLED on its flex, the LM7805CT, and the MCP1700 are installed.
+
+![Assembled hub PCB running](PCB-Assembled-Running.jpg)
+
+**Figure 7:** The same board powered. The OLED is showing a status message, and the debug LED is on.
+
+![Assembled hub PCB, back](PCB-Assembled-Back.jpg)
+
+**Figure 8:** Back of the finished hub, after soldering.
+
 ## Resources
 
 High-resolution PDFs of the same layers:

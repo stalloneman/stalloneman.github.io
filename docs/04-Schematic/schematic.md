@@ -24,4 +24,4 @@ The ER-OLED0.96-1.3W is the interface the user sees. It plugs into an ER-CON30HT
 
 A high-resolution PDF of this schematic is available [*here*](Hub-Subsystem-Schematic.pdf).
 
-The KiCad project and manufacturing files are on the [PCB Design](../06-PCB-Design/PCB-Design.md) page.
+The KiCad project for this schematic and the PCB is [*RadioLink-Hub-KiCad-Project.zip*](../06-PCB-Design/RadioLink-Hub-KiCad-Project.zip). The manufactured-board photos and the Gerber archive are on the [PCB Design](../06-PCB-Design/PCB-Design.md) page.

@@ -6,6 +6,19 @@ The hub PCB is meant to be assembled, soldered, inspected, and repaired by hand.
 
 Four parts were selected against that rule: the display module, the 9 V to 5 V regulator, the I2C level-shift MOSFETs, and the 5 V to 3.3 V regulator. SSD1306 is the controller inside the display. It is not the orderable module.
 
+## Final major components
+
+| Part | Role on this board |
+| --- | --- |
+| PIC18F57Q43 Curiosity Nano, DM164150 | Hub controller |
+| EastRising ER-OLED0.96-1.3W | Built-in graphic display |
+| EastRising ER-CON30HT-1 | Top-contact ZIF for the display flex |
+| Fairchild LM7805CT | 9 V to 5 V regulator |
+| Microchip MCP1700-3302E/TO | 5 V to 3.3 V regulator for the display |
+| onsemi 2N7000, two devices | I2C level shift between the controller and the display |
+
+Requirement 1.1 asks for a built-in screen that can show status. The ER-OLED0.96-1.3W is that screen, and the ZIF is how its flex attaches. The team selected Concept 1, a standalone device, instead of Concept 2, which used a phone or laptop as the display, so the screen had to live on this hub. The Curiosity Nano drives the screen and the UART links to the other subsystems. The LM7805CT and the MCP1700 give the hub its own regulated rails, so this subsystem is powered on its own. The 2N7000 pair is what lets the 5 V controller talk to the 3.3 V display. The regulators and the level shifters were chosen because they were through-hole parts that were available and inexpensive. The display was chosen by comparing three modules, below. Passives, the debug button, the fuse, and the UART connectors are on the bill of materials and are not repeated in this table.
+
 ## OLED Display
 
 **Requirements:** A readable graphic display for the hub UI, small enough for this board, with an I2C interface the PIC18F57Q43 can drive. Logic supply must work from the 3.3 V rail. The module may be a flex-connected assembly. It does not have to be through-hole.
@@ -162,6 +175,6 @@ The hub uses the PIC18F57Q43 on the Curiosity Nano. The clock is the internal HF
 | UART connector 1 | UART | TX on RC2, RX on RC3 |
 | UART connector 2 | UART | TX on RF0, RX on RF1 |
 | UART connector 3 | UART | TX on RA3, RX on RA4 |
-| Debug button | GPIO input | SW1 |
+| Debug button | GPIO input | SW1 on RF4 |
 
-The three UART ports link this hub to the microphone board, the button and temperature board, and the speaker board. I2C is shifted from 5 V at the microcontroller to 3.3 V at the OLED by Q1 and Q2. SW1 is the debug button on this board. The user buttons are on board 2.
+The three UART ports link this hub to the microphone board, the button and temperature board, and the speaker board. I2C is shifted from 5 V at the microcontroller to 3.3 V at the OLED by Q1 and Q2. SW1 is the debug button on this board, and it is read on RF4. The user buttons are on board 2.

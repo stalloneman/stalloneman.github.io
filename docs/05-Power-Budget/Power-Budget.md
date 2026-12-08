@@ -76,6 +76,12 @@ Current from the barrel jack is the margined 5 V output current plus the 8 mA qu
 
 The fuse is 1 A, so the unused current is 1000 mA − 79.625 mA = 920.375 mA. The speaker amplifier stays on board 3. USB on the Curiosity Nano can power the microcontroller during programming, and that path is separate from this 9 V budget.
 
+## How this budget was used
+
+This estimate was made to check that the parts already selected could supply the hub. The display current is the EastRising maximum, the microcontroller and the debug LED are allowances, and each regulated rail then gets a 25 percent margin. Those currents were compared with the MCP1700's 250 mA rating, a 1.5 A 7805-family rating, and the 1 A fuse on the 9 V input.
+
+The hub loads sit far below those limits, and the heat in both regulators is small, so neither regulator and neither the fuse had to change. The finished board ran from this supply. The display came on, and the debug LED lit. The budget covers this hub only. It is not a measurement of battery life for the whole product.
+
 ## Conclusions
 
 The margined hub load is 71.625 mA on the 5 V rail and 40.375 mA on the 3.3 V rail. Against the 1.5 A 7805-family figure used above, and the MCP1700 250 mA rating, both loads are small. LM7805CT dissipation at the margined load is 0.359 W. MCP1700 dissipation at the 32.3 mA display sum is 0.0549 W. The 9 V input, limited by the 1 A fuse, still has 920 mA of spare current. The speaker amplifier stays on board 3.

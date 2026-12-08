@@ -16,7 +16,7 @@ for<br>
 
 ## Introduction
 
-This datasheet documents the hub subsystem of RadioLink, Team 105's embedded project.
+This datasheet documents the hub subsystem of RadioLink, Team 105's embedded project. The team report is [Team 105](https://asu-egr304-2026-f-105.github.io/EGR304-2026-F-105.github.io/).
 
 ### Project Summary
 
@@ -24,7 +24,7 @@ RadioLink is a hub-and-spoke system, and this board is the hub. It has an on-boa
 
 ### My Contribution
 
-My work on RadioLink has centered on concept ideation, user-needs benchmarking, and the hub itself. The hub receives the microphone and temperature data, presents it on a custom OLED interface that is navigated with the pushbuttons, and sends the microphone signal to the speaker.
+My work on RadioLink has centered on concept ideation, user-needs benchmarking, and the hub itself. The hub is the board that connects to the other subsystems over UART, shows status on the OLED, and can pass the microphone signal on to the speaker.
 
 - [Block Diagram](01-Block-Diagram/Block-Diagram.md)
 - [Component Selection](02-Component-Selection/Component-Selection.md)
@@ -32,3 +32,5 @@ My work on RadioLink has centered on concept ideation, user-needs benchmarking, 
 - [Schematic](04-Schematic/schematic.md)
 - [Power Budget](05-Power-Budget/Power-Budget.md)
 - [PCB Design](06-PCB-Design/PCB-Design.md)
+- [Hardware V2.0](07-Hardware-V2/Hardware-V2.md)
+- [Resources](08-Resources/Resources.md)
