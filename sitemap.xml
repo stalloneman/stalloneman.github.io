@@ -36,6 +36,16 @@
          <changefreq>daily</changefreq>
     </url>
     <url>
+         <loc>https://stalloneman.github.io/07-Hardware-V2/Hardware-V2/</loc>
+         <lastmod>2026-12-08</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
+         <loc>https://stalloneman.github.io/08-Resources/Resources/</loc>
+         <lastmod>2026-12-08</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
          <loc>https://stalloneman.github.io/Appendix/</loc>
          <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>

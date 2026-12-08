@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#oled-display" class="md-skip">
+        <a href="#final-major-components" class="md-skip">
           Skip to content
         </a>
       
@@ -341,6 +341,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../07-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  07 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -566,6 +606,15 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final major components
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#oled-display" class="md-nav__link">
@@ -888,6 +937,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -957,6 +1098,15 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final major components
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#oled-display" class="md-nav__link">
@@ -1096,6 +1246,42 @@
 
 <p>The hub PCB is meant to be assembled, soldered, inspected, and repaired by hand. Through-hole packages are preferred wherever they are practical. The OLED module is an intentional exception, because that display assembly is not a discrete through-hole part.</p>
 <p>Four parts were selected against that rule: the display module, the 9 V to 5 V regulator, the I2C level-shift MOSFETs, and the 5 V to 3.3 V regulator. SSD1306 is the controller inside the display. It is not the orderable module.</p>
+<h2 id="final-major-components">Final major components</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Role on this board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano, DM164150</td>
+<td>Hub controller</td>
+</tr>
+<tr>
+<td>EastRising ER-OLED0.96-1.3W</td>
+<td>Built-in graphic display</td>
+</tr>
+<tr>
+<td>EastRising ER-CON30HT-1</td>
+<td>Top-contact ZIF for the display flex</td>
+</tr>
+<tr>
+<td>Fairchild LM7805CT</td>
+<td>9 V to 5 V regulator</td>
+</tr>
+<tr>
+<td>Microchip MCP1700-3302E/TO</td>
+<td>5 V to 3.3 V regulator for the display</td>
+</tr>
+<tr>
+<td>onsemi 2N7000, two devices</td>
+<td>I2C level shift between the controller and the display</td>
+</tr>
+</tbody>
+</table>
+<p>Requirement 1.1 asks for a built-in screen that can show status. The ER-OLED0.96-1.3W is that screen, and the ZIF is how its flex attaches. The team selected Concept 1, a standalone device, instead of Concept 2, which used a phone or laptop as the display, so the screen had to live on this hub. The Curiosity Nano drives the screen and the UART links to the other subsystems. The LM7805CT and the MCP1700 give the hub its own regulated rails, so this subsystem is powered on its own. The 2N7000 pair is what lets the 5 V controller talk to the 3.3 V display. The regulators and the level shifters were chosen because they were through-hole parts that were available and inexpensive. The display was chosen by comparing three modules, below. Passives, the debug button, the fuse, and the UART connectors are on the bill of materials and are not repeated in this table.</p>
 <h2 id="oled-display">OLED Display</h2>
 <p><strong>Requirements:</strong> A readable graphic display for the hub UI, small enough for this board, with an I2C interface the PIC18F57Q43 can drive. Logic supply must work from the 3.3 V rail. The module may be a flex-connected assembly. It does not have to be through-hole.</p>
 <p>SSD1306 names the controller IC. The orderable part is the EastRising module that uses that controller.</p>
@@ -1372,11 +1558,11 @@
 <tr>
 <td>Debug button</td>
 <td>GPIO input</td>
-<td>SW1</td>
+<td>SW1 on RF4</td>
 </tr>
 </tbody>
 </table>
-<p>The three UART ports link this hub to the microphone board, the button and temperature board, and the speaker board. I2C is shifted from 5 V at the microcontroller to 3.3 V at the OLED by Q1 and Q2. SW1 is the debug button on this board. The user buttons are on board 2.</p>
+<p>The three UART ports link this hub to the microphone board, the button and temperature board, and the speaker board. I2C is shifted from 5 V at the microcontroller to 3.3 V at the OLED by Q1 and Q2. SW1 is the debug button on this board, and it is read on RF4. The user buttons are on board 2.</p>
 
 
 
